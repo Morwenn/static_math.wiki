@@ -1,3 +1,7 @@
+```cpp
+#include <static_math/constants.h>
+```
+
 `static_math` provides a few `constexpr` mathematical constants with `double` precision, mainly corresponding to the ones defined in a POSIX-compliant `<math.h>`. The constant provided mostly correspond to the ones that can't be created by the library's function.
 
 *Important:* this module is not future-proof since it may change in the future. For example, some constants such as `M_2_SQRTPI` may come back to provide constants with enhanced precision. There are also plans to use variable templates instead of `double` constants. Moreover, the library case may change to `lower_case` for everything soon enough.
