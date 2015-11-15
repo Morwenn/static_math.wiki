@@ -1,0 +1,83 @@
+```cpp
+#include <static_math/cmath.h>
+```
+
+All the functions in this header more or less correspond to their equivalents in the standard library header `<cmath>`, reworked as `constexpr` functions. Some of the functions are less powerful than the standard library ones (`smath::pow` only works with integral exponents) while other functions are more powerful (most functions are templated, `min` is variadic...).
+
+### Basic functions
+
+```cpp
+template<typename Number>
+constexpr auto abs(Number x)
+    -> Number;
+```
+
+Computes the [absolute value](https://en.wikipedia.org/wiki/Absolute_value) of a given number.
+
+```cpp
+template<typename T, typename U, typename... Rest>
+constexpr auto min(T first, U second, Rest... rest)
+    -> std::common_type_t<T, U, Rest...>;
+```
+
+Returns the smallest value among a given number of values.
+
+```cpp
+template<typename T, typename U, typename... Rest>
+constexpr auto max(T first, U second, Rest... rest)
+    -> std::common_type_t<T, U, Rest...>;
+```
+
+Returns the greatest value among a given number of values.
+
+### Number-theoretic and representation functions
+
+```cpp
+template<typename Float>
+constexpr auto floor(Float x)
+    -> decltype(std::floor(x));
+```
+
+Computes the largest integer value not greater than `x`.
+
+```cpp
+template<typename Float>
+constexpr auto ceil(Float x)
+    -> decltype(std::ceil(x));
+```
+
+Computes the smallest integer value not less than `x`.
+
+```cpp
+template<typename Float>
+constexpr auto round(Float x)
+    -> decltype(std::round(x));
+```
+
+Computes the nearest integer value to `x` (in floating-point format), rounding halfway cases away from zero, regardless of the current rounding mode.
+
+```cpp
+template<typename Float>
+constexpr auto trunc(Float x)
+    -> decltype(std::trunc(x));
+```
+
+Computes the nearest integer not greater in magnitude than `x`.
+
+### Power and logarithmic functions
+
+```cpp
+template<typename Number, typename Integer>
+constexpr auto pow(Number x, Integer exponent)
+    -> std::common_type_t<Number, Integer>;
+```
+
+Computes the value of `x` raised to the power `exponent`. Note however that this function only accepts integer exponents.
+
+```cpp
+template<typename Float>
+constexpr auto sqrt(Float x)
+    -> decltype(std::sqrt(x));
+```
+
+Computes the [square root](https://en.wikipedia.org/wiki/Square_root) of `x`, using the [Babylonian method](https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Babylonian_method). This function recurses until the best possible precision for a given floating point type is found. 
