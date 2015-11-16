@@ -15,6 +15,14 @@ constexpr auto sign(Number x)
 [Signum function](https://en.wikipedia.org/wiki/Sign_function). It returns the sign of `x`.
 
 ```cpp
+template<typename T, typename U>
+constexpr auto is_close(T a, U b)
+    -> bool;
+```
+
+Compares whether two floating point numbers `a` and `b` are close from each other. The formula used is similar to the one used by Python's [`math.isclose`](https://docs.python.org/3/library/math.html#math.isclose) function.
+
+```cpp
 template<typename T, typename U, typename... Rest>
 constexpr auto sum(T first, U second, Rest... rest)
     -> std::common_type_t<T, U, Rest...>;
