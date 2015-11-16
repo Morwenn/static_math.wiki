@@ -30,6 +30,8 @@ constexpr auto sum(T first, U second, Rest... rest)
 
 Computes the sum of a collection of values.
 
+*This function is overloaded so that it can handle [[integral constants]].*
+
 ```cpp
 template<typename... Numbers>
 constexpr auto mean(Numbers... args)
@@ -45,6 +47,8 @@ constexpr auto sqr(Number x)
 ```
 
 Returns the square of `x`.
+
+*This function is overloaded so that it can handle [[integral constants]].*
 
 ```cpp
 template<typename Number>
@@ -64,6 +68,8 @@ constexpr auto is_even(Integer n)
 
 Computes whether the integer `n` is even.
 
+*This function is overloaded so that it can handle [[integral constants]].*
+
 ```cpp
 template<typename Integer>
 constexpr auto is_odd(Integer n)
@@ -71,6 +77,8 @@ constexpr auto is_odd(Integer n)
 ```
 
 Computes whether the integer `n` is odd.
+
+*This function is overloaded so that it can handle [[integral constants]].*
 
 ```cpp
 template<typename Integer>
@@ -80,6 +88,8 @@ constexpr auto is_prime(Integer n)
 
 Computes whether the integer `n` is a [prime number](https://en.wikipedia.org/wiki/Prime_number).
 
+*This function is overloaded so that it can handle [[integral constants]].*
+
 ```cpp
 template<typename Integer>
 constexpr auto fibonacci(Integer n)
@@ -87,6 +97,8 @@ constexpr auto fibonacci(Integer n)
 ```
 
 Computes the nth [Fibonacci number](https://en.wikipedia.org/wiki/Fibonacci_number).
+
+*This function is overloaded so that it can handle [[integral constants]].*
 
 ```cpp
 template<typename Integer>
@@ -96,6 +108,8 @@ constexpr auto factorial(Integer n)
 
 Computes the [factorial](https://en.wikipedia.org/wiki/Factorial) of `n`.
 
+*This function is overloaded so that it can handle [[integral constants]].*
+
 ```cpp
 template<typename T, typename U>
 constexpr auto gcd(T a, U b)
@@ -104,6 +118,8 @@ constexpr auto gcd(T a, U b)
 
 Computes the [greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) of `a` and `b`.
 
+*This function is overloaded so that it can handle [[integral constants]].*
+
 ```cpp
 template<typename T, typename U>
 constexpr auto lcm(T a, U b)
@@ -111,6 +127,8 @@ constexpr auto lcm(T a, U b)
 ```
 
 Computes the [least common multiple](https://en.wikipedia.org/wiki/Least_common_multiple) of `a` and `b`.
+
+*This function is overloaded so that it can handle [[integral constants]].*
 
 ### Angle conversions
 
