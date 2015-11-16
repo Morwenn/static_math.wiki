@@ -6,4 +6,5 @@
     * [[Miscellaneous functions]]
 * [[Rational numbers]]
 * [[Complex numbers]]
+* [[Integral constants]]
 * [[Vectors]]
