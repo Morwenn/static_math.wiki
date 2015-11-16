@@ -67,6 +67,14 @@ Computes the nearest integer not greater in magnitude than `x`.
 ### Power and logarithmic functions
 
 ```cpp
+template<typename Float>
+constexpr auto exp(Float x)
+    -> decltype(std::exp(x));
+```
+
+Computes the [exponential](https://en.wikipedia.org/wiki/Exponential_function) of `x`.
+
+```cpp
 template<typename Number, typename Integer>
 constexpr auto pow(Number x, Integer exponent)
     -> std::common_type_t<Number, Integer>;
