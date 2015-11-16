@@ -14,7 +14,7 @@ constexpr auto abs(Number x)
 
 Computes the [absolute value](https://en.wikipedia.org/wiki/Absolute_value) of a given number.
 
-*This function is overload so that it can handle [[integral constants]].*
+*This function is overloaded so that it can handle [[integral constants]].*
 
 ```cpp
 template<typename T, typename U, typename... Rest>
@@ -24,7 +24,7 @@ constexpr auto min(T first, U second, Rest... rest)
 
 Returns the smallest value among a given number of values.
 
-*This function is overload so that it can handle [[integral constants]].*
+*This function is overloaded so that it can handle [[integral constants]].*
 
 ```cpp
 template<typename T, typename U, typename... Rest>
@@ -34,7 +34,7 @@ constexpr auto max(T first, U second, Rest... rest)
 
 Returns the greatest value among a given number of values.
 
-*This function is overload so that it can handle [[integral constants]].*
+*This function is overloaded so that it can handle [[integral constants]].*
 
 ### Number-theoretic and representation functions
 
@@ -88,7 +88,7 @@ constexpr auto pow(Number x, Integer exponent)
 
 Computes the value of `x` raised to the power `exponent`. Note however that this function only accepts integer exponents.
 
-*This function is overload so that it can handle [[integral constants]].*
+*This function is overloaded so that it can handle [[integral constants]].*
 
 ```cpp
 template<typename Float>
