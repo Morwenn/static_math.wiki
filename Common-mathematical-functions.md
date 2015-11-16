@@ -88,4 +88,56 @@ constexpr auto sqrt(Float x)
     -> decltype(std::sqrt(x));
 ```
 
-Computes the [square root](https://en.wikipedia.org/wiki/Square_root) of `x`, using the [Babylonian method](https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Babylonian_method). This function recurses until the best possible precision for a given floating point type is found. 
+Computes the [square root](https://en.wikipedia.org/wiki/Square_root) of `x`, using the [Babylonian method](https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Babylonian_method). This function recurses until the best possible precision for a given floating point type is found.
+
+### Trigonometric functions
+
+```cpp
+template<typename Float>
+constexpr auto sin(Float x)
+    -> Float;
+```
+
+Computes the sine of `x` (measured in radians).
+
+```cpp
+template<typename Float>
+constexpr auto cos(Float x)
+    -> Float;
+```
+
+Computes the cosine of `x` (measured in radians).
+
+```cpp
+template<typename Float>
+constexpr auto tan(Float x)
+    -> Float;
+```
+
+Computes the tangent of `x` (measured in radians).
+
+### Hyperbolic functions
+
+```cpp
+template<typename Float>
+constexpr auto sinh(Float x)
+    -> Float;
+```
+
+Computes hyperbolic the sine of `x` (measured in radians).
+
+```cpp
+template<typename Float>
+constexpr auto cosh(Float x)
+    -> Float;
+```
+
+Computes the hyperbolic cosine of `x` (measured in radians).
+
+```cpp
+template<typename Float>
+constexpr auto tanh(Float x)
+    -> Float;
+```
+
+Computes the hyperbolic tangent of `x` (measured in radians).
