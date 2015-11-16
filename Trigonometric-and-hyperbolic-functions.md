@@ -1,7 +1,7 @@
 ```cpp
 #include <static_math/trigonometry.h>
 ```
-This header contains the standard [trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) and [hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_function), including functions equivalent to the ones found in `<cmath>`.
+This header contains the standard [trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) and [hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_function). The functions `sin`, `cos`, `tan`, `sinh`, `cosh` and `tanh` are also available in the header `<static_math/cmath.h>` for consistency with the standard library header `<cmath>`.
 
 ### Trigonometric functions
 
