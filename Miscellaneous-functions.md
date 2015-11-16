@@ -20,7 +20,7 @@ constexpr auto is_close(T a, U b)
     -> bool;
 ```
 
-Compares whether two floating point numbers `a` and `b` are close from each other. The formula used is similar to the one used by Python's [`math.isclose`](https://docs.python.org/3/library/math.html#math.isclose) function.
+Compares whether two floating point numbers `a` and `b` are close from each other. The formula used is similar to the one used by Python's [`math.isclose`](https://docs.python.org/3/library/math.html#math.isclose) function. For types other than floating point numbers, a regular comparison is performed.
 
 ```cpp
 template<typename T, typename U, typename... Rest>
