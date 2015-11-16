@@ -21,7 +21,7 @@ using false_type    = bool_constant<false>;
 
 While the library's main purpose is to provide `constexpr` value-level mathematical functions, this class template also provides type-level integer arithmetics with almost the same syntax as the value-level features. Moreover, this module defines user-defined literals so that it is possible to write things such as `3_c + sqr(2_c) == 7_c` (this expression returns a `true_type`). This achieves expressive type-level integer arithmetics.
 
-Since all the arithmetic, logical, comparison and relational operators are implemented exactly as described above, repeating them all here would be nothing but noise. The library functions overloaded for `constant` are marked as such in this documentation.
+Since all the arithmetic, logical, comparison and relational operators are implemented exactly as described above, repeating them all here would be nothing but noise. The library functions overloaded for `constant` are marked as such in this documentation. If you think that more functions should be able to handle integral constants, don't hesitate to submit an issue.
 
 ### User-defined literals
 
