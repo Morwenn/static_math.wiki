@@ -192,7 +192,7 @@ Computes the [complex conjugate](https://en.wikipedia.org/wiki/Complex_conjugate
 
 ### User-defined literals
 
-`static_math` provides user-defined literals for the types `imaginary` and `complex` when they are templated over standard integral or floating point types. To make them as usable as possible, they are defined in the inline namespace `complex_literals` in the inline namespace `samth::literals`.
+`static_math` provides user-defined literals for the types `imaginary` and `complex` when they are templated over standard integral or floating point types. To make them as usable as possible, they are defined in the inline namespace `complex_literals` in the inline namespace `smath::literals`.
 
 ```cpp
 constexpr auto operator"" _if(long double n)
