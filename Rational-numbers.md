@@ -215,3 +215,27 @@ constexpr auto pow(rational<T> ratio, Integer exponent)
 ```
 
 Computes `ratio` to the power `exponent` where `exponent` is an integral type.
+
+### User-defined literals
+
+`static_math` provides user-defined literals for the class template `rational` when templated over standard integral types. To make them as usable as possible, they are defined in the inline namespace `rational_literals` in the inline namespace `smath::literals`.
+
+```cpp
+constexpr auto operator "" _r(unsigned long long n)
+    -> rational<int>;
+
+constexpr auto operator "" _rl(unsigned long long n)
+    -> rational<long>;
+
+constexpr auto operator "" _rll(unsigned long long n)
+    -> rational<long long>;
+
+constexpr auto operator "" _ru(unsigned long long n)
+    -> rational<unsigned>;
+
+constexpr auto operator "" _rul(unsigned long long n)
+    -> rational<unsigned long>;
+
+constexpr auto operator "" _rull(unsigned long long n)
+    -> rational<unsigned long long>;
+```
