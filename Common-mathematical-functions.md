@@ -98,6 +98,14 @@ constexpr auto sqrt(Float x)
 
 Computes the [square root](https://en.wikipedia.org/wiki/Square_root) of `x`, using the [Babylonian method](https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Babylonian_method). This function recurses until the best possible precision for a given floating point type is found.
 
+```cpp
+template<typename T, typename U>
+constexpr auto hypot(T x, U y)
+    -> decltype(std::hypot(x, y));
+```
+
+Computes the square root of the sum of the squares of `x` and `y`, without undue overflow or underflow at intermediate stages of the computation.
+
 ### Trigonometric functions
 
 ```cpp
