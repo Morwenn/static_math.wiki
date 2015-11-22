@@ -184,6 +184,14 @@ constexpr auto operator!=(imaginary<T> lhs, complex<U> rhs)
 
 ```cpp
 template<typename T>
+constexpr auto abs(complex<T> z)
+    -> T;
+```
+
+Computes the magnitude of a complex number `z`.
+
+```cpp
+template<typename T>
 constexpr auto conj(complex<T> z)
     -> complex<T>;
 ```
