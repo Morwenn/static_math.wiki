@@ -190,6 +190,15 @@ constexpr auto abs(complex<T> z)
 
 Computes the magnitude of a complex number `z`.
 
+
+```cpp
+template<typename T>
+constexpr auto norm(complex<T> z)
+    -> T;
+```
+
+Computes the squared magnitude of a complex number `z`.
+
 ```cpp
 template<typename T>
 constexpr auto conj(complex<T> z)
