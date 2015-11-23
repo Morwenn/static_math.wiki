@@ -2,35 +2,40 @@
 #include <static_math/constants.h>
 ```
 
-`static_math` provides a few `constexpr` mathematical constants with `double` precision, mainly corresponding to the ones defined in a POSIX-compliant `<math.h>`. The constant provided mostly correspond to the ones that can't be created by the library's function.
-
-*Important:* this module is not future-proof since it may change in the future. For example, some constants such as `M_2_SQRTPI` may come back to provide constants with enhanced precision. There are also plans to use variable templates instead of `double` constants. Moreover, the library case may change to `lower_case` for everything soon enough.
+`static_math` provides a few mathematical constants exposed as `constexpr` variable template with a default `double` precision, mainly corresponding to the ones defined in a POSIX-compliant `<math.h>`. The constants provided mostly correspond to the ones that can't be created by the library's function. All the constants in this module live in the namespace `smath::constants`.
 
 ### POSIX-compliant constants
 
 ```cpp
 /** e */
-constexpr double E        = 2.71828182845904523540;
+template<typename T=double>
+constexpr T e = static_cast<T>(2.71828182845904523540L);
 
 /** log2(e) */
-constexpr double LOG2E    = 1.44269504088896340740;
+template<typename T=double>
+constexpr T log2e = static_cast<T>(1.44269504088896340740L);
 
 /** log10(e) */
-constexpr double LOG10E   = 0.43429448190325182765;
+template<typename T=double>
+constexpr T log10e = static_cast<T>(0.43429448190325182765L);
 
 /** ln(2) */
-constexpr double LN2      = 0.69314718055994530942;
+template<typename T=double>
+constexpr T ln2 = static_cast<T>(0.69314718055994530942L);
 
 /** ln(10) */
-constexpr double LN10     = 2.30258509299404568402;
+template<typename T=double>
+constexpr T ln10 = static_cast<T>(2.30258509299404568402L);
 
 /** pi */
-constexpr double PI       = 3.14159265358979323846;
+template<typename T=double>
+constexpr T pi = static_cast<T>(3.14159265358979323846L);
 ```
 
 ### Other mathematical constants
 
 ```cpp
 /** Golden ratio */
-constexpr double PHI      = 1.61803398874989484820;
+template<typename T=double>
+constexpr T phi = static_cast<T>(1.61803398874989484820L);
 ```
