@@ -2,7 +2,7 @@
 #include <static_math/cmath.h>
 ```
 
-All the functions in this header more or less correspond to their equivalents in the standard library header `<cmath>`, reworked as `constexpr` functions. Some of the functions are less powerful than the standard library ones (`smath::pow` only works with integral exponents) while other functions are more powerful (most functions are templated, `min` is variadic...).
+All the functions in this header more or less correspond to their equivalents in the standard library header `<cmath>`, reworked as `constexpr` functions. Some of the functions are less powerful than the standard library ones (`smath::pow` only works with integral exponents) while other functions are more powerful (most functions are templated, `hypot` is variadic...).
 
 ### Basic functions
 
@@ -99,12 +99,12 @@ constexpr auto sqrt(Float x)
 Computes the [square root](https://en.wikipedia.org/wiki/Square_root) of `x`, using the [Babylonian method](https://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Babylonian_method). This function recurses until the best possible precision for a given floating point type is found.
 
 ```cpp
-template<typename T, typename U>
-constexpr auto hypot(T x, U y)
-    -> decltype(std::hypot(x, y));
+template<typename... Args>
+constexpr auto hypot(Args... args)
+    -> decltype(auto);
 ```
 
-Computes the square root of the sum of the squares of `x` and `y`, without undue overflow or underflow at intermediate stages of the computation.
+Computes the square root of the sum of the squares of `args...`, without undue overflow or underflow at intermediate stages of the computation. The passed parameters are converted to the appropriate floating point type prior to the computation; the return type is the type common to these converted types. 
 
 ### Trigonometric functions
 
