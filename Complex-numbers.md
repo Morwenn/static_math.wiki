@@ -6,10 +6,87 @@ This header implements [complex numbers](https://en.wikipedia.org/wiki/Complex_n
 
 ```cpp
 template<typename T>
-struct imaginary;
+struct imaginary
+{
+    using value_type = T;
+
+    // Constructors
+    constexpr imaginary() = default;
+    constexpr imaginary(const imaginary& other) = default;
+
+    constexpr explicit imaginary(value_type real);
+    template<typename X>
+    constexpr explicit imaginary(imaginary<X> other);
+
+    // Operators
+    template<typename X>
+    constexpr auto operator+=(imaginary<X> other)
+        -> imaginary&;
+    template<typename X>
+    constexpr auto operator-=(imaginary<X> other)
+        -> imaginary&;
+    constexpr auto operator*=(T real)
+        -> imaginary&;
+    constexpr auto operator/=(T real)
+        -> imaginary&;
+
+    // Member data
+    value_type value = T{};
+};
+
 
 template<typename T>
-struct complex;
+struct complex
+{
+    using value_type = T;
+
+    // Constructors
+    constexpr complex() = default;
+    constexpr complex(const complex& other) = default;
+    constexpr complex(value_type real, value_type imag);
+    constexpr complex(value_type real, imaginary<T> imag);
+    constexpr complex(value_type real);
+    constexpr complex(imaginary<T> imag);
+    template<typename X>
+    constexpr explicit complex(complex<X> other);
+
+    // Augmented assignment operators
+    constexpr auto operator+=(T other)
+        -> complex&;
+    constexpr auto operator-=(T other)
+        -> complex&;
+    constexpr auto operator*=(T other)
+        -> complex&;
+    constexpr auto operator/=(T other)
+        -> complex&;
+
+    constexpr auto operator+=(imaginary<T> other)
+        -> complex&;
+    constexpr auto operator-=(imaginary<T> other)
+        -> complex&;
+    constexpr auto operator*=(imaginary<T> other)
+        -> complex&;
+    constexpr auto operator/=(imaginary<T> other)
+        -> complex&;
+
+    template<typename X>
+    constexpr auto operator+=(complex<X> other)
+        -> complex&;
+    template<typename X>
+    constexpr auto operator-=(complex<X> other)
+        -> complex&;
+    template<typename X>
+    constexpr auto operator*=(complex<X> other)
+        -> complex&;
+    template<typename X>
+    constexpr auto operator/=(complex<X> other)
+        -> complex&;
+
+    // Member data
+    value_type real = T{};
+    imaginary<T> imag = imaginary<T>{};
+};
+
 ```
 
 ### Arithmetic operators
@@ -195,17 +272,33 @@ Computes the magnitude of a complex number `z`.
 template<typename T>
 constexpr auto norm(complex<T> z)
     -> T;
+
+template<typename T>
+constexpr auto norm(T value)
+    -> T;
 ```
 
-Computes the squared magnitude of a complex number `z`.
+Computes the squared magnitude of a complex number `z`. If a built-in arithmetic type or an imaginary type is passed, it is converted to a `complex<T>` prior to the operation.
 
 ```cpp
 template<typename T>
 constexpr auto conj(complex<T> z)
     -> complex<T>;
+
+template<typename T>
+constexpr auto conj(T value)
+    -> complex<T>;
 ```
 
-Computes the [complex conjugate](https://en.wikipedia.org/wiki/Complex_conjugate) of `z` by reversing the sign of the imaginary part.
+Computes the [complex conjugate](https://en.wikipedia.org/wiki/Complex_conjugate) of `z` by reversing the sign of the imaginary part. If a built-in arithmetic type or an imaginary type is passed, it is converted to a `complex<T>` prior to the operation.
+
+```
+template<typename T>
+constexpr auto polar(T rho, T theta)
+    -> complex<T>;
+```
+
+Returns a complex number with a magnitude `rho` and a phase angle `theta`.
 
 ### User-defined literals
 
