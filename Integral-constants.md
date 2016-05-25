@@ -25,7 +25,7 @@ Since all the arithmetic, logical, comparison and relational operators are imple
 
 ### User-defined literals
 
-static_math provides user-defined literals for the class template `constant` when templated over standard integral types. To make them as usable as possible, they are defined in the inline namespace `constant_literals` in the inline namespace `smath::literals`.
+static_math provides user-defined literals for the class template `constant` when templated over standard integral types. To make them as usable as possible and to reflect the use of user-defined literals in the standard library, they are defined in the inline namespace `constant_literals` in the inline namespace `smath::literals`.
 
 ```cpp
 template<char... Digits>
@@ -53,4 +53,8 @@ constexpr auto operator"" _cull()
     -> constant</* implementation detail */>;
 ```
 
-These user-defined literals do mostly what you would expect them to do: `_c` returns a `constant<int, /* ... */>`, `_cul` returns a `constant<unsigned long, /* ... */>`, etc... However, they are enhanced to behave a bit more like regular integer literals in the sense that, if the integer parsed by `_c` is too big to fit in an `int`, the returned type will be `constant<long, /* ... */>` instead, then `constant<long long, /* ... */>`.
+These user-defined literals do mostly what you would expect them to do: `_c` returns a `constant<int, /* ... */>`, `_cul` returns a `constant<unsigned long, /* ... */>`, etc... However, they are enhanced to behave a bit more like regular integer literals in the sense that, if the integer parsed by `_c` is too big to fit in an `int`, the returned type will be `constant<long, /* ... */>` instead, then `constant<long long, /* ... */>`. These user-defined literals make this kind of thing possible:
+
+```
+static_assert(-8_c + 5_c == -3_c, "");
+```
