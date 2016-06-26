@@ -92,6 +92,30 @@ Computes the value of `x` raised to the power `exponent`. Note however that this
 
 ```cpp
 template<typename Float>
+constexpr auto log(Float x)
+    -> decltype(std::log(x));
+```
+
+Computes the the [natural logarithm](https://en.wikipedia.org/wiki/Natural_logarithm) (base *e*) of `x`.
+
+```cpp
+template<typename Float>
+constexpr auto log2(Float x)
+    -> decltype(std::log2(x));
+```
+
+Computes the the [binary logarithm](https://en.wikipedia.org/wiki/Binary_logarithm) (base 2) of `x`.
+
+```cpp
+template<typename Float>
+constexpr auto log10(Float x)
+    -> decltype(std::log10(x));
+```
+
+Computes the the [common logarithm](https://en.wikipedia.org/wiki/Common_logarithm) (base 10) of `x`.
+
+```cpp
+template<typename Float>
 constexpr auto sqrt(Float x)
     -> decltype(std::sqrt(x));
 ```
