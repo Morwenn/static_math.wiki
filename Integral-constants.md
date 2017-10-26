@@ -58,3 +58,7 @@ These user-defined literals do mostly what you would expect them to do: `_c` ret
 ```cpp
 static_assert(-8_c + 5_c == -3_c, "");
 ```
+
+### Compatibility
+
+Integral constants do not work with MSVC because I did not manage to get around a few remaining bugs. If needed, it can be manually disabled in other compilers by defining the macro `STATIC_MATH_NO_INTEGRAL_CONSTANT`.
