@@ -12,7 +12,7 @@ constexpr auto abs(Number x)
     -> Number;
 ```
 
-Computes the [absolute value](https://en.wikipedia.org/wiki/Absolute_value) of a given number.
+Computes the [absolute value](https://en.wikipedia.org/wiki/Absolute_value) of a given number. Unlike the corresponding standard library function, this function also accepts unsigned integer values and returns them unchanged.
 
 *This function is overloaded so that it can handle [[integral constants]].*
 
