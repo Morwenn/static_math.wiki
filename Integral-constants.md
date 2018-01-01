@@ -61,4 +61,4 @@ static_assert(-8_c + 5_c == -3_c, "");
 
 ### Compatibility
 
-Integral constants do not work with MSVC because I did not manage to get around a few remaining bugs. If needed, it can be manually disabled in other compilers by defining the macro `STATIC_MATH_NO_INTEGRAL_CONSTANT`.
+Integral constants do not work with MSVC++ versions older than 19.12 because of a few bugs and are thus automatically disabled for these versions. If needed, it can be manually disabled by defining the macro `STATIC_MATH_NO_INTEGRAL_CONSTANT`.
