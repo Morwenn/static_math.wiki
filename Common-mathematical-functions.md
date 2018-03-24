@@ -17,6 +17,14 @@ Computes the [absolute value](https://en.wikipedia.org/wiki/Absolute_value) of a
 *This function is overloaded so that it can handle [[integral constants]].*
 
 ```cpp
+template<typename Number>
+constexpr auto div(Number x, Number y)
+    -> smath::div_t<Number>;
+```
+
+Computes both the quotient and the remainder of the division of the numerator `x` by the denominator `y`. The return type `smath::div_t` contains two members variables `quot` and `rem` which denote the quotient and the remainder. If `Number` is either `int`, `long int` or `long long int`, the corresponding `smath::div_t` wil respectively inherit from `std::div_t`, `std::ldiv_t` or `std::lldiv_t` to make conversion from existing code easier. If `std::intmax_t` is different from `long long int`, then `smath::div_t<std::intmax_t>` will inherit from `std::imaxdiv_t`.
+
+```cpp
 template<typename T, typename U, typename... Rest>
 constexpr auto min(T first, U second, Rest... rest)
     -> std::common_type_t<T, U, Rest...>;
