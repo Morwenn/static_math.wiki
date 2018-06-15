@@ -4,6 +4,8 @@
 
 The functions in this header correspond to ones in the C++20 standard library header <bit>. Those are mostly bitwise operations that work on unsigned integer types.
 
+### Integral power-of-2 operations
+
 ```cpp
 template<typename Unsigned>
 constexpr auto ispow2(Unsigned x) noexcept
