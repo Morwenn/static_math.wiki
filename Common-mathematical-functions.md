@@ -86,7 +86,7 @@ constexpr auto exp(Float x)
     -> decltype(std::exp(x));
 ```
 
-Computes the [exponential](https://en.wikipedia.org/wiki/Exponential_function) of `x`. *WARNING: it currently does not handle negative arguments, see [issue #14](https://github.com/Morwenn/static_math/issues/14) if you want to contribute*.
+Computes the [exponential](https://en.wikipedia.org/wiki/Exponential_function) of `x`.
 
 ```cpp
 template<typename Number, typename Integer>
