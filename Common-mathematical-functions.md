@@ -70,6 +70,8 @@ constexpr auto round(Float x)
 
 Computes the nearest integer value to `x` (in floating-point format), rounding halfway cases away from zero, regardless of the current rounding mode.
 
+For usability reasons, the functions `lround` and `llround` are also available, providing the same type conversions than their standard library equivalents.
+
 ```cpp
 template<typename Float>
 constexpr auto trunc(Float x)
