@@ -7,3 +7,5 @@ Also, note that this documentation documents what functions or classes you shoul
 If you ever feel that this wiki is incomplete, that it needs more examples or more detailed explanation about stuff, you are welcome to report it and/or contribute.
 
 Hope this will be useful!
+
+*Note: the sources for this wiki are embedded in the library's sources under the "docs" subdirectory and autmatically uploaded.*
