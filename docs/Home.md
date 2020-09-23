@@ -8,4 +8,6 @@ If you ever feel that this wiki is incomplete, that it needs more examples or mo
 
 Hope this will be useful!
 
+TEST
+
 *Note: the sources for this wiki are embedded in the library's sources under the "docs" subdirectory and autmatically uploaded.*
