@@ -7,5 +7,3 @@ Also, note that this documentation documents what functions or classes you shoul
 If you ever feel that this wiki is incomplete, that it needs more examples or more detailed explanation about stuff, PRs are welcome: the `docs` subdirectory of the sources is automatically uploaded to the GitHub Wiki.
 
 Hope this will be useful!
-
-*Note: the sources for this wiki are embedded in the library's sources under the "docs" subdirectory and autmatically uploaded.*
